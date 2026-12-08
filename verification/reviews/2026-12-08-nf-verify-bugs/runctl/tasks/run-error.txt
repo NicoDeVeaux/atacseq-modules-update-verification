@@ -1,0 +1,5 @@
+# atacproof-runctl-2 (3r9XqHXty1pBZE) error, from the Platform run page / console log
+Process NFCORE_ATACSEQ:ATACSEQ:PICARD_MERGESAMFILES_REPLICATE input file name collision -- There are multiple input files for each of the following file names: SPT5_T0_REP1.mLb.clN.sorted.bam
+
+# The head job then stayed at "Finishing pending tasks" for about 6 h and was cancelled.
+# PICARD_MERGESAMFILES_REPLICATE (SPT5_INPUT), hash 73/cadb98, shows ABORTED ("Stopped because the run was cancelled.").

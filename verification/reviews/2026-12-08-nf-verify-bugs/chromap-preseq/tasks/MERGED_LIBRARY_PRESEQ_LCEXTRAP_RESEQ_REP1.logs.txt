@@ -1,0 +1,16 @@
+# Task logs (Fusion lines dropped). Attempt 1 runs with the configured -verbose -bam -seed 1; attempts 2 and 3 run with none of them.
+
+## attempt 1 (31/998a56)
+PAIRED_END_BAM_INPUT
+paired = 101326
+unpaired = 0
+TOTAL READS     = 101326
+DISTINCT READS  = 80402
+[ESTIMATING YIELD CURVE]
+[BOOTSTRAPPING HISTOGRAM]
+ERROR:	too many defects in the approximation, consider running in defect mode
+
+## attempt 2 (a9/a52798): same command as attempt 3, exit 1
+
+## attempt 3 (8e/771be3), errorAction TERMINATE
+ERROR:	max count before zero is less than min required count (4) duplicates removed

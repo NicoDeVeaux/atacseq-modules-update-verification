@@ -1,0 +1,10 @@
+{
+  "input": "https://raw.githubusercontent.com/nf-core/test-datasets/atacseq/samplesheet/v2.0/samplesheet_test.csv",
+  "read_length": 50,
+  "mito_name": "MT",
+  "fasta": "https://raw.githubusercontent.com/nf-core/test-datasets/atacseq/reference/genome.fa",
+  "gtf": "https://raw.githubusercontent.com/nf-core/test-datasets/atacseq/reference/genes.gtf",
+  "fingerprint_bins": 100,
+  "save_align_intermeds": true,
+  "outdir": "s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-merge-r2-2"
+}

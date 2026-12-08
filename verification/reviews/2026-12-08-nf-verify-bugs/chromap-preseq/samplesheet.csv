@@ -1,0 +1,4 @@
+sample,fastq_1,fastq_2,replicate
+RESEQ,https://raw.githubusercontent.com/nf-core/test-datasets/atacseq/testdata/SRR1822153_1.fastq.gz,https://raw.githubusercontent.com/nf-core/test-datasets/atacseq/testdata/SRR1822153_2.fastq.gz,1
+RESEQ,https://github.com/nf-core/test-datasets/raw/atacseq/testdata/SRR1822153_1.fastq.gz,https://github.com/nf-core/test-datasets/raw/atacseq/testdata/SRR1822153_2.fastq.gz,1
+OTHER,https://raw.githubusercontent.com/nf-core/test-datasets/atacseq/testdata/SRR1822157_1.fastq.gz,https://raw.githubusercontent.com/nf-core/test-datasets/atacseq/testdata/SRR1822157_2.fastq.gz,1

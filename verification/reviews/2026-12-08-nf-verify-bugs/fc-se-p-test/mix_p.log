@@ -1,0 +1,59 @@
+
+        ==========     _____ _    _ ____  _____  ______          _____  
+        =====         / ____| |  | |  _ \|  __ \|  ____|   /\   |  __ \ 
+          =====      | (___ | |  | | |_) | |__) | |__     /  \  | |  | |
+            ====      \___ \| |  | |  _ <|  _  /|  __|   / /\ \ | |  | |
+              ====    ____) | |__| | |_) | | \ \| |____ / ____ \| |__| |
+        ==========   |_____/ \____/|____/|_|  \_\______/_/    \_\_____/
+	  v2.0.1
+
+//========================== featureCounts setting ===========================\\
+||                                                                            ||
+||             Input files : 2 BAM files                                      ||
+||                           o pe.bam                                         ||
+||                           o se.bam                                         ||
+||                                                                            ||
+||             Output file : mix_p.txt                                        ||
+||                 Summary : mix_p.txt.summary                                ||
+||              Annotation : peaks.saf (SAF)                                  ||
+||      Dir for temp files : ./                                               ||
+||                                                                            ||
+||                 Threads : 1                                                ||
+||                   Level : meta-feature level                               ||
+||              Paired-end : yes                                              ||
+||      Multimapping reads : not counted                                      ||
+|| Multi-overlapping reads : counted                                          ||
+||   Min overlapping bases : 1                                                ||
+||   Min overlapping frac. : 20.0% to reads                                   ||
+||                                                                            ||
+||          Chimeric reads : counted                                          ||
+||        Both ends mapped : not required                                     ||
+||                                                                            ||
+\\============================================================================//
+
+//================================= Running ==================================\\
+||                                                                            ||
+|| Load annotation file peaks.saf ...                                         ||
+||    Features : 400                                                          ||
+||    Meta-features : 400                                                     ||
+||    Chromosomes/contigs : 1                                                 ||
+||                                                                            ||
+|| Process BAM file pe.bam...                                                 ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 5000                                                 ||
+||    Successfully assigned alignments : 4424 (88.5%)                         ||
+||    Running time : 0.00 minutes                                             ||
+||                                                                            ||
+|| Process BAM file se.bam...                                                 ||
+||    WARNING: Single-end reads were found.                                   ||
+||    Total alignments : 20000                                                ||
+||    Successfully assigned alignments : 14207 (71.0%)                        ||
+||    Running time : 0.00 minutes                                             ||
+||                                                                            ||
+|| Write the final count table.                                               ||
+|| Write the read assignment summary.                                         ||
+||                                                                            ||
+|| Summary of counting results can be found in file "mix_p.txt.summary"       ||
+||                                                                            ||
+\\============================================================================//
+

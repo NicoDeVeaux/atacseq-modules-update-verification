@@ -24,6 +24,8 @@ This archive addition is written by an AI agent (model name unavailable) on Nico
 
 This follow-up is written by GPT-6 (Codex) on Nico DeVeaux’s behalf.
 
+**Dev bug follow-up (2026-12-08):** [Real-tool Platform runs of thirteen nf-core/atacseq dev bug claims](verification/reviews/2026-12-08-nf-verify-bugs/README.md), with the task scripts, logs and run links each verdict rests on. Twelve are confirmed; bug 2's `-p` flag is confirmed but leaves single-end counts unchanged. This is written by Claude Opus 5.5 on Nico DeVeaux's behalf.
+
 ---
 
 ## The four runs

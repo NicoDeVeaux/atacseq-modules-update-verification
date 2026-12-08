@@ -1,0 +1,42 @@
+# Task log of hash 04/d4a4b0 (Fusion banner lines dropped)
+        ==========     _____ _    _ ____  _____  ______          _____  
+	  v2.0.1
+//========================== featureCounts setting ===========================\\
+||             Input files : 4 BAM files                                      ||
+||                           o OSMOTIC_STRESS_T100_SE_REP1.mLb.clN.sorted ... ||
+||                           o OSMOTIC_STRESS_T100_SE_REP2.mLb.clN.sorted ... ||
+||                           o OSMOTIC_STRESS_T150_SE_REP1.mLb.clN.sorted ... ||
+||                           o OSMOTIC_STRESS_T150_SE_REP2.mLb.clN.sorted ... ||
+||             Output file : consensus_peaks.mLb.clN.featureCounts.tsv        ||
+||              Annotation : consensus_peaks.mLb.clN.saf (SAF)                ||
+||                 Threads : 4                                                ||
+||                   Level : meta-feature level                               ||
+||              Paired-end : yes                                              ||
+||      Multimapping reads : not counted                                      ||
+|| Multi-overlapping reads : counted                                          ||
+||   Min overlapping bases : 1                                                ||
+||   Min overlapping frac. : 20.0% to reads                                   ||
+||          Chimeric reads : counted                                          ||
+||        Both ends mapped : not required                                     ||
+\\============================================================================//
+//================================= Running ==================================\\
+|| Load annotation file consensus_peaks.mLb.clN.saf ...                       ||
+||    Features : 1742                                                         ||
+||    Meta-features : 1742                                                    ||
+||    Chromosomes/contigs : 16                                                ||
+|| Process BAM file OSMOTIC_STRESS_T100_SE_REP1.mLb.clN.sorted.bam...         ||
+||    WARNING: Single-end reads were found.                                   ||
+||    Total alignments : 46710                                                ||
+||    Successfully assigned alignments : 21275 (45.5%)                        ||
+|| Process BAM file OSMOTIC_STRESS_T100_SE_REP2.mLb.clN.sorted.bam...         ||
+||    WARNING: Single-end reads were found.                                   ||
+||    Total alignments : 37689                                                ||
+||    Successfully assigned alignments : 16603 (44.1%)                        ||
+|| Process BAM file OSMOTIC_STRESS_T150_SE_REP1.mLb.clN.sorted.bam...         ||
+||    WARNING: Single-end reads were found.                                   ||
+||    Total alignments : 56435                                                ||
+||    Successfully assigned alignments : 24392 (43.2%)                        ||
+|| Process BAM file OSMOTIC_STRESS_T150_SE_REP2.mLb.clN.sorted.bam...         ||
+||    WARNING: Single-end reads were found.                                   ||
+||    Total alignments : 57516                                                ||
+||    Successfully assigned alignments : 24415 (42.4%)                        ||

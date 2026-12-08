@@ -1,0 +1,13 @@
+# Incidental failure that ended atacproof-chromap-rglb-3; unrelated to the read-group claim.
+# NFCORE_ATACSEQ:ATACSEQ:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MACS3_CALLPEAK (RESEQ_REP1)  hash 3f/5a4881  exit 1
+# MACS3 --format BAMPE read 0 fragments from the Chromap BAM and stopped with ZeroDivisionError: float division.
+# OTHER_REP1 (hash d0/ffbf58) completed. Because the run failed, the postrun MarkDuplicates metrics were not published;
+# fetch them from the work dirs with ../fetch-s3-evidence.sh.
+macs3 \
+    callpeak \
+    --keep-dup all --nomodel --broad --broad-cutoff 0.1 \
+    --gsize 11624332 \
+    --format BAMPE \
+    --name RESEQ_REP1.mLb.clN \
+    --treatment RESEQ_REP1.mLb.clN.sorted.bam \
+

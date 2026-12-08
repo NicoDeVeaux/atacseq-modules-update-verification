@@ -1,0 +1,42 @@
+# atacproof-srctl-3 (50qoTJaFzJXB64) console log excerpts. Launched with -profile test.
+-[nf-core/atacseq] Pipeline completed successfully-
+### PROOF aws=/usr/local/bin/aws NXF_VER=26.10.7
+### PROOF versions lines=88 wf=0
+TSS_EXTRACT:
+  sed: 4.7
+UCSC_BEDGRAPHTOBIGWIG:
+  ucsc: 482
+### PROOF bwa/merged_library/samtools_stats/INPUT_A_REP1.mLb.clN.sorted.bam.flagstat
+165122 + 0 in total (QC-passed reads + QC-failed reads)
+165122 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+0 + 0 duplicates
+0 + 0 primary duplicates
+165122 + 0 mapped (100.00% : N/A)
+165122 + 0 primary mapped (100.00% : N/A)
+165122 + 0 paired in sequencing
+82561 + 0 read1
+82561 + 0 read2
+164984 + 0 properly paired (99.92% : N/A)
+165122 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+### PROOF bwa/merged_library/samtools_stats/TREATED_A_REP1.mLb.clN.sorted.bam.flagstat
+56435 + 0 in total (QC-passed reads + QC-failed reads)
+56435 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+0 + 0 duplicates
+0 + 0 primary duplicates
+56435 + 0 mapped (100.00% : N/A)
+56435 + 0 primary mapped (100.00% : N/A)
+0 + 0 paired in sequencing
+0 + 0 read1
+0 + 0 read2
+0 + 0 properly paired (N/A : N/A)
+0 + 0 with itself and mate mapped
+0 + 0 singletons (N/A : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)

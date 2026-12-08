@@ -1,0 +1,5 @@
+{
+  "input": "samplesheet.csv  (uploaded as a workspace dataset; copy in this folder)",
+  "with_control": true,
+  "outdir": "s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-repctl-d2-2"
+}

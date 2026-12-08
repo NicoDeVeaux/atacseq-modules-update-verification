@@ -1,0 +1,12 @@
+# Task log of hash 0e/a5f7d5 (Fusion lines dropped). The tiny library has 181 fragments, so MACS3 writes an empty broadPeak.
+INFO  @ 08 Dec 2026 11:00:37: [34 MB] 
+# Command line: callpeak --keep-dup all --nomodel --broad --broad-cutoff 0.1 --gsize 11624332 --format BAMPE --name SPT5_T30_REP1.mLb.clN --treatment SPT5_T30_REP1.mLb.clN.sorted.bam --control SPT5_INPUT_REP1.mLb.clN.sorted.bam
+# Broad region calling is on
+# Paired-End mode is on
+INFO  @ 08 Dec 2026 11:00:37: [37 MB] 181 fragments have been read. 
+INFO  @ 08 Dec 2026 11:00:37: [60 MB] 82492 fragments have been read. 
+INFO  @ 08 Dec 2026 11:00:37: [60 MB] #1  total fragments in treatment: 181 
+INFO  @ 08 Dec 2026 11:00:37: [60 MB] #1  total fragments in control: 82492 
+INFO  @ 08 Dec 2026 11:00:38: [60 MB] #3 Call peaks for each chromosome... 
+INFO  @ 08 Dec 2026 11:00:38: [60 MB] #4 Write broad peak in broadPeak format file... SPT5_T30_REP1.mLb.clN_peaks.broadPeak 
+INFO  @ 08 Dec 2026 11:00:38: [60 MB] Done! 

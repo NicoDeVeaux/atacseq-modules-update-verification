@@ -1,0 +1,9 @@
+# NFCORE_ATACSEQ:ATACSEQ:MERGED_LIBRARY_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES (OTHER_REP1)  hash 31/aa0829  exit 0
+picard \
+    -Xmx12288M \
+    MarkDuplicates \
+    --ASSUME_SORTED true --REMOVE_DUPLICATES false --VALIDATION_STRINGENCY LENIENT --TMP_DIR tmp \
+    --INPUT OTHER_REP1.mLb.sorted.bam \
+    --OUTPUT OTHER_REP1.mLb.mkD.sorted.bam \
+    --REFERENCE_SEQUENCE genome.fa \
+    --METRICS_FILE OTHER_REP1.mLb.mkD.sorted.metrics.txt
