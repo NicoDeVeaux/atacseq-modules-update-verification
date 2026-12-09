@@ -10,25 +10,34 @@ All runs use nf-core/atacseq [`911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba`](https:
 
 Each run folder holds its samplesheet, params, extra `nextflow.config` and postRunScript, plus a `tasks/` folder with the `.command.sh` of each task a claim rests on. Every file names its work-dir hash. The S3 work bucket is written `<workdir-bucket>`.
 
-Total compute is about 11.7 CPU-hours (Platform `computeTimeFmt`). Task cost was about $0.07 per full run.
+Each run folder also holds what is needed to rerun it and check its outputs:
+
+- `run-command.sh`: the command as launched on Platform, and the same run locally with Docker (`NXF_VER=26.10.7`, pipeline commit `911f166`, the folder's samplesheet, params and config).
+- `outputs.zip`: the run's published peak files, consensus SAF and counts, featureCounts summaries, and the Picard, samtools, preseq and ataqv metrics, made by [fetch-run-outputs.sh](fetch-run-outputs.sh). It leaves out alignments, coverage tracks, the genome, `pipeline_info/` and MultiQC.
+- `outputs.sha256`: the SHA-256 of every file in `outputs.zip`.
+- `published-objects.tsv`: every object the run published, BAMs and bigWigs included, with its size and S3 ETag, made by [list-published-objects.sh](list-published-objects.sh).
+
+[runs.tsv](runs.tsv) lists every run with its Platform workflow id, profile, status, pipeline commit, Nextflow version and outdir. The outdirs are in a private S3 bucket; the files in this repo are the public record.
+
+Total compute is about 13.1 CPU-hours (Platform `computeTimeFmt`). Task cost was about $0.07 per full run.
 
 ## Summary
 
-| Bug | Folder | Platform run | Status | Verdict |
+| Bug | Folder | Platform workflow id | Status | Verdict |
 |---|---|---|---|---|
-| 1. A single-replicate control cancels merged-replicate peak calling | [srctl](srctl/) | https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/50qoTJaFzJXB64 | SUCCEEDED | CONFIRMED |
-| 2. Consensus featureCounts always runs with `-p` | [fc-mixed](fc-mixed/), [fc-se](fc-se/), [fc-se-p-test](fc-se-p-test/) | https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/4MJAGrNi3gQsRb, https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/HdVSVdlOZidYE | SUCCEEDED | CONFIRMED (flag); no effect on SE-only counts |
-| 3. The control's layout is not checked against its treatment | [srctl](srctl/) | https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/50qoTJaFzJXB64 | SUCCEEDED | CONFIRMED |
-| 4. Replicates that name different controls get a nondeterministic merged-replicate control | [repctl-d1](repctl-d1/), [repctl-d2](repctl-d2/) | https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/1KQY3NR5cjCJmN, https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/37to9dUZDVcEKN | SUCCEEDED | CONFIRMED |
-| 5. A zero-peak library is dropped from consensus counts | [zeropeak](zeropeak/) | https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/3FOtMVITWPN3qE | SUCCEEDED | CONFIRMED |
-| 6. A zero-peak library and the controls are dropped from ataqv | [zeropeak](zeropeak/) | https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/3FOtMVITWPN3qE | SUCCEEDED | CONFIRMED |
-| 7. Runs of one replicate that name different controls collide | [runctl](runctl/) | https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/3r9XqHXty1pBZE | FAILED as predicted, then cancelled | CONFIRMED |
-| 8. A control that has its own control is peak-called as a treatment | [ctlctl](ctlctl/) | https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/3mota4VmF5v32S | SUCCEEDED | CONFIRMED |
-| 9. With `--shift_reads`, merged-replicate consensus counts unshifted BAMs | [shift](shift/) | https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/IhhyzuTc4WqJp | SUCCEEDED | CONFIRMED |
-| 12. The versions YAML has no Workflow block | [srctl](srctl/) | https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/50qoTJaFzJXB64 | SUCCEEDED | CONFIRMED |
-| 13. Picard merge input order is nondeterministic | [merge-r1](merge-r1/), [merge-r2](merge-r2/) | https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/2yso5lW6f3e3Q4, https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/1b0xCfywTWFF6J | SUCCEEDED | CONFIRMED (order only) |
-| #448 Chromap sets RGLB per run | [chromap-rglb](chromap-rglb/) | https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/23BcnKnVbV9w8h | FAILED later, in an unrelated task | CONFIRMED (mechanism) |
-| #448 A PRESEQ retry drops its args | [chromap-preseq](chromap-preseq/) | https://cloud.seqera.io/orgs/Frontier/workspaces/development/watch/3BF1UUtnDWBdj9 | FAILED (this bug) | CONFIRMED |
+| 1. A single-replicate control cancels merged-replicate peak calling | [srctl](srctl/) | `50qoTJaFzJXB64` | SUCCEEDED | CONFIRMED |
+| 2. Consensus featureCounts always runs with `-p` | [fc-mixed](fc-mixed/), [fc-se](fc-se/), [fc-se-p-test](fc-se-p-test/) | `4MJAGrNi3gQsRb`, `HdVSVdlOZidYE` | SUCCEEDED | CONFIRMED (flag); no effect on SE-only counts |
+| 3. The control's layout is not checked against its treatment | [srctl](srctl/), [revctl](revctl/) | `50qoTJaFzJXB64`, `257JTmcgusUnxL` | SUCCEEDED | CONFIRMED |
+| 4. Replicates that name different controls get a nondeterministic merged-replicate control | [repctl-d1](repctl-d1/), [repctl-d2](repctl-d2/) | `1KQY3NR5cjCJmN`, `37to9dUZDVcEKN` | SUCCEEDED | CONFIRMED |
+| 5. A zero-peak library is dropped from consensus counts | [zeropeak](zeropeak/) | `3FOtMVITWPN3qE` | SUCCEEDED | CONFIRMED |
+| 6. A zero-peak library and the controls are dropped from ataqv | [zeropeak](zeropeak/) | `3FOtMVITWPN3qE` | SUCCEEDED | CONFIRMED |
+| 7. Runs of one replicate that name different controls collide | [runctl](runctl/) | `3r9XqHXty1pBZE` | FAILED as predicted, then cancelled | CONFIRMED |
+| 8. A control that has its own control is peak-called as a treatment | [ctlctl](ctlctl/) | `3mota4VmF5v32S` | SUCCEEDED | CONFIRMED |
+| 9. With `--shift_reads`, merged-replicate consensus counts unshifted BAMs | [shift](shift/) | `IhhyzuTc4WqJp` | SUCCEEDED | CONFIRMED |
+| 12. The versions YAML has no Workflow block | [srctl](srctl/) | `50qoTJaFzJXB64` | SUCCEEDED | CONFIRMED |
+| 13. Picard merge input order is nondeterministic | [merge-r1](merge-r1/), [merge-r2](merge-r2/) | `2yso5lW6f3e3Q4`, `1b0xCfywTWFF6J` | SUCCEEDED | CONFIRMED (order only) |
+| #448 Chromap sets RGLB per run | [chromap-rglb](chromap-rglb/) | `23BcnKnVbV9w8h` | FAILED later, in an unrelated task | CONFIRMED (mechanism) |
+| #448 A PRESEQ retry drops its args | [chromap-preseq](chromap-preseq/) | `3BF1UUtnDWBdj9` | FAILED (this bug) | CONFIRMED |
 
 ## Bug 1: a single-replicate control cancels merged-replicate peak calling
 
@@ -62,6 +71,19 @@ The postrun flagstat ([run-log-proof.txt](srctl/run-log-proof.txt)) shows the mi
 - TREATED_A_REP1 has 56,435 reads, none paired.
 
 A single-end treatment is called against a paired-end control with no check or warning.
+
+### Reverse case: paired-end treatment, single-end control ([revctl](revctl/), `257JTmcgusUnxL`, 1.4 CPU-hours)
+
+PE_VS_SE names the single-end SE_CTL as its control; PE_VS_PE has the same paired-end reads and names the paired-end PE_CTL, as a baseline. All six MACS3 calls run `--format BAMPE` and exit 0 ([tasks/](revctl/tasks/)).
+
+| | Control fragments read | MACS3 note | broadPeak |
+|---|---|---|---|
+| PE_VS_SE_REP1 | 56,435 | mean fragment size in control is 0.0 bp | 0 bytes |
+| PE_VS_SE_REP2 | | | 0 bytes |
+| PE_VS_PE_REP1 | 82,492 | mean fragment size in control is 157.9 bp | 67,254 bytes |
+| PE_VS_PE_REP2 | | | 48,051 bytes |
+
+MACS3 reads the single-end control as zero-length fragments, so no region passes and the treatment gets no peaks, with no error ([macs3-log-excerpts.txt](revctl/macs3-log-excerpts.txt)).
 
 ## Bug 4: replicates that name different controls
 

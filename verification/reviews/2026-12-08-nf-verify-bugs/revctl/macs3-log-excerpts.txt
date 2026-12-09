@@ -1,0 +1,35 @@
+# MACS3 3.0.4 task logs (Platform task records), fragment-reading lines only.
+
+== MACS3_CALLPEAK (PE_VS_SE_REP1), work ca/5a2305, single-end control
+# format = BAMPE
+# control file = ['SE_CTL_REP1.mLb.clN.sorted.bam']
+#1 read treatment fragments...
+48914 fragments have been read.
+#1.2 read input fragments...
+56435 fragments have been read.
+#1 mean fragment size is determined as 166.1 bp from treatment
+#1 note: mean fragment size in control is 0.0 bp -- value ignored
+#1  total fragments in treatment: 48914
+#1  total fragments in control: 56435
+#4 Write broad peak in broadPeak format file... PE_VS_SE_REP1.mLb.clN_peaks.broadPeak
+Done!
+
+== MACS3_CALLPEAK (PE_VS_PE_REP1), work 68/1ca084, paired-end control (same treatment reads)
+# format = BAMPE
+# control file = ['PE_CTL_REP1.mLb.clN.sorted.bam']
+#1 read treatment fragments...
+48914 fragments have been read.
+#1.2 read input fragments...
+82492 fragments have been read.
+#1 mean fragment size is determined as 166.1 bp from treatment
+#1 note: mean fragment size in control is 157.9 bp -- value ignored
+#1  total fragments in treatment: 48914
+#1  total fragments in control: 82492
+#4 Write broad peak in broadPeak format file... PE_VS_PE_REP1.mLb.clN_peaks.broadPeak
+Done!
+
+== Published broadPeak sizes (bwa/merged_library/macs3/broad_peak/)
+PE_VS_SE_REP1.mLb.clN_peaks.broadPeak       0 bytes
+PE_VS_SE_REP2.mLb.clN_peaks.broadPeak       0 bytes
+PE_VS_PE_REP1.mLb.clN_peaks.broadPeak   67254 bytes
+PE_VS_PE_REP2.mLb.clN_peaks.broadPeak   48051 bytes
