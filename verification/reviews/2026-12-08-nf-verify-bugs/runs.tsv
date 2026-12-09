@@ -1,0 +1,15 @@
+folder	run_name	workflow_id	profile	status	pipeline_commit	nextflow	outdir
+srctl	atacproof-srctl-3	50qoTJaFzJXB64	test	SUCCEEDED	911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba	26.10.7 build 15252	s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-srctl-3/
+fc-mixed	atacproof-fc-mixed-2	4MJAGrNi3gQsRb	standard	SUCCEEDED	911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba	26.10.7 build 15252	s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-fc-mixed-2/
+fc-se	atacproof-fc-se-2	HdVSVdlOZidYE	standard	SUCCEEDED	911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba	26.10.7 build 15252	s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-fc-se-2/
+repctl-d1	atacproof-repctl-d1-2	1KQY3NR5cjCJmN	test	SUCCEEDED	911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba	26.10.7 build 15252	s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-repctl-d1-2/
+repctl-d2	atacproof-repctl-d2-2	37to9dUZDVcEKN	test	SUCCEEDED	911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba	26.10.7 build 15252	s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-repctl-d2-2/
+zeropeak	atacproof-zeropeak-2	3FOtMVITWPN3qE	test	SUCCEEDED	911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba	26.10.7 build 15252	s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-zeropeak-2/
+runctl	atacproof-runctl-2	3r9XqHXty1pBZE	standard	CANCELLED	911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba	26.10.7 build 15252	s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-runctl-2/
+ctlctl	atacproof-ctlctl-2	3mota4VmF5v32S	test	SUCCEEDED	911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba	26.10.7 build 15252	s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-ctlctl-2/
+shift	atacproof-shift-2	IhhyzuTc4WqJp	test	SUCCEEDED	911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba	26.10.7 build 15252	s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-shift-2/
+merge-r1	atacproof-merge-r1-2	2yso5lW6f3e3Q4	standard	SUCCEEDED	911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba	26.10.7 build 15252	s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-merge-r1-2/
+merge-r2	atacproof-merge-r2-2	1b0xCfywTWFF6J	standard	SUCCEEDED	911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba	26.10.7 build 15252	s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-merge-r2-2/
+chromap-preseq	atacproof-chromap-rglb-2	3BF1UUtnDWBdj9	test	FAILED	911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba	26.10.7 build 15252	s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-chromap-rglb-2/
+chromap-rglb	atacproof-chromap-rglb-3	23BcnKnVbV9w8h	test	FAILED	911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba	26.10.7 build 15252	s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-chromap-rglb-3/
+revctl	atacproof-revctl-1	257JTmcgusUnxL	test	SUCCEEDED	911f1667f4f6d88d2f5c8f4629052f3a4fb4f7ba	26.10.7 build 15252	s3://<workdir-bucket>/atacseq-proof/work/results/atacproof-revctl-1/
